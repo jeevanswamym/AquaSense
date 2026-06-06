@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" role="img" aria-labelledby="title desc">
+  <title id="title">AquaSense</title>
+  <desc id="desc">AquaSense circular water wave logo</desc>
+  <defs>
+    <linearGradient id="waveA" x1="40" y1="36" x2="178" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#52e5ff"/>
+      <stop offset="0.48" stop-color="#22d3c5"/>
+      <stop offset="1" stop-color="#1f75d6"/>
+    </linearGradient>
+    <linearGradient id="waveB" x1="30" y1="155" x2="195" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1f75d6"/>
+      <stop offset="0.5" stop-color="#2fd7ec"/>
+      <stop offset="1" stop-color="#22dbc4"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g transform="translate(44 20)" filter="url(#softGlow)">
+    <path d="M18 92C24 44 70 12 122 24c24 5 45 19 58 39" fill="none" stroke="url(#waveA)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M197 96c-5 50-51 86-105 77-29-5-53-23-67-48" fill="none" stroke="url(#waveB)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M34 78c27-34 78-48 124-25" fill="none" stroke="#e9ffff" stroke-width="4" stroke-linecap="round" opacity=".86"/>
+    <path d="M47 142c38 25 90 20 122-13" fill="none" stroke="#e9ffff" stroke-width="4" stroke-linecap="round" opacity=".76"/>
+    <path d="M26 112c36 55 126 52 160-3" fill="none" stroke="#25e2cf" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <circle cx="58" cy="36" r="3" fill="#e9ffff"/>
+    <circle cx="184" cy="78" r="2.5" fill="#e9ffff"/>
+    <circle cx="55" cy="148" r="2.5" fill="#e9ffff"/>
+  </g>
+  <text x="265" y="132" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="650">AquaSense</text>
+</svg>

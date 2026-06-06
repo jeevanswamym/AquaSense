@@ -1,0 +1,31 @@
+// Copy this file to config.h in the same accure folder before uploading.
+
+#pragma once
+
+#define WIFI_SSID "VITAVI"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+
+#define AQUASENSE_ENDPOINT "https://hilarious-sorbet-24e755.netlify.app/.netlify/functions/ingest-device"
+#define DEVICE_SHARED_SECRET "AquaSense2026Secret"
+
+#define AQUASENSE_USER_UNIQUE_ID "JEEVAN11"
+#define AQUASENSE_DEVICE_ID "AQS-ESP32-001"
+
+// TDS sensor AOUT pin. Use ESP32 ADC1 pins only while WiFi is active.
+// Safe options: 32, 33, 34, 35, 36, 39.
+#define TDS_PIN 34
+
+// Keep this 0 for correct/true readings from the TDS_PIN above.
+// Change to 1 only for temporary wiring testing.
+#define TDS_PIN_AUTO_DETECT 0
+
+// DS18B20 data pin.
+#define ONE_WIRE_BUS 5
+
+// Upload interval in milliseconds.
+#define UPLOAD_INTERVAL_MS 30000
+
+// Calibration values. Keep as 1.0 / 0.0 until you compare with a known test solution.
+#define TDS_CALIBRATION_FACTOR 1.0
+#define CHLOROPHYLL_CALIBRATION_GAIN 100.0
+#define CHLOROPHYLL_CALIBRATION_OFFSET 0.0

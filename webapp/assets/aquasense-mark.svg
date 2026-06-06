@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">AquaSense mark</title>
+  <desc id="desc">Circular AquaSense water wave mark</desc>
+  <defs>
+    <linearGradient id="markA" x1="38" y1="40" x2="204" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#52e5ff"/>
+      <stop offset=".52" stop-color="#22d3c5"/>
+      <stop offset="1" stop-color="#1f75d6"/>
+    </linearGradient>
+    <linearGradient id="markB" x1="32" y1="210" x2="224" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1f75d6"/>
+      <stop offset=".5" stop-color="#2fd7ec"/>
+      <stop offset="1" stop-color="#22dbc4"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0d1117"/>
+  <path d="M36 126C43 67 96 31 155 45c28 7 52 24 66 48" fill="none" stroke="url(#markA)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M221 128c-7 61-61 102-125 88-31-7-56-27-70-55" fill="none" stroke="url(#markB)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M54 107c31-37 88-50 139-24" fill="none" stroke="#e9ffff" stroke-width="5" stroke-linecap="round" opacity=".82"/>
+  <path d="M60 169c43 28 102 22 139-15" fill="none" stroke="#e9ffff" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+  <path d="M49 143c41 58 144 56 184-3" fill="none" stroke="#25e2cf" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  <text x="128" y="145" text-anchor="middle" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="800">AS</text>
+</svg>

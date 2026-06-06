@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
+  <title id="title">AquaSense ESP32 wiring diagram</title>
+  <desc id="desc">Connection diagram for ESP32 with TCS34725, DS18B20, TDS sensor, and NEO-8M GPS module.</desc>
+  <rect width="1100" height="720" fill="#eef6f3"/>
+  <text x="550" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#17211d">AquaSense ESP32 Wiring Diagram</text>
+
+  <rect x="430" y="135" width="240" height="420" rx="10" fill="#10211d"/>
+  <text x="550" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">ESP32</text>
+  <text x="466" y="238" font-family="Arial, sans-serif" font-size="18" fill="#ffffff">3.3V</text>
+  <text x="466" y="288" font-family="Arial, sans-serif" font-size="18" fill="#ffffff">GND</text>
+  <text x="466" y="338" font-family="Arial, sans-serif" font-size="18" fill="#ffffff">GPIO 21 SDA</text>
+  <text x="466" y="388" font-family="Arial, sans-serif" font-size="18" fill="#ffffff">GPIO 22 SCL</text>
+  <text x="466" y="438" font-family="Arial, sans-serif" font-size="18" fill="#ffffff">GPIO 5 DATA</text>
+  <text x="466" y="488" font-family="Arial, sans-serif" font-size="18" fill="#ffffff">GPIO 34 AOUT</text>
+  <text x="466" y="538" font-family="Arial, sans-serif" font-size="18" fill="#ffffff">GPIO 16/17 UART</text>
+
+  <g font-family="Arial, sans-serif" font-size="18" fill="#17211d">
+    <rect x="80" y="145" width="250" height="140" rx="10" fill="#ffffff" stroke="#0f8f8c" stroke-width="3"/>
+    <text x="205" y="182" text-anchor="middle" font-size="22" font-weight="700">TCS34725 RGB</text>
+    <text x="105" y="220">VIN -> 3.3V</text>
+    <text x="105" y="248">GND -> GND</text>
+    <text x="105" y="276">SDA/SCL -> 21/22</text>
+
+    <rect x="80" y="345" width="250" height="130" rx="10" fill="#ffffff" stroke="#8abf31" stroke-width="3"/>
+    <text x="205" y="382" text-anchor="middle" font-size="22" font-weight="700">DS18B20 Temp</text>
+    <text x="105" y="420">DATA -> GPIO 5</text>
+    <text x="105" y="448">4.7 kOhm pull-up</text>
+
+    <rect x="770" y="145" width="250" height="130" rx="10" fill="#ffffff" stroke="#c87916" stroke-width="3"/>
+    <text x="895" y="182" text-anchor="middle" font-size="22" font-weight="700">TDS Sensor</text>
+    <text x="795" y="220">AOUT -> GPIO 34</text>
+    <text x="795" y="248">VCC/GND common</text>
+
+    <rect x="770" y="345" width="250" height="150" rx="10" fill="#ffffff" stroke="#086867" stroke-width="3"/>
+    <text x="895" y="382" text-anchor="middle" font-size="22" font-weight="700">NEO-8M GPS</text>
+    <text x="795" y="420">GPS TX -> GPIO 16</text>
+    <text x="795" y="448">GPS RX -> GPIO 17</text>
+    <text x="795" y="476">Keep antenna upward</text>
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-width="5">
+    <path d="M330 210 C380 210 390 235 430 235" stroke="#0f8f8c"/>
+    <path d="M330 250 C380 250 390 285 430 285" stroke="#61716a"/>
+    <path d="M330 272 C380 294 390 340 430 340" stroke="#0f8f8c"/>
+    <path d="M330 276 C390 330 390 390 430 390" stroke="#086867"/>
+
+    <path d="M330 420 C382 420 394 438 430 438" stroke="#8abf31"/>
+    <path d="M330 448 C382 448 394 285 430 285" stroke="#61716a"/>
+
+    <path d="M770 220 C720 220 706 488 670 488" stroke="#c87916"/>
+    <path d="M770 248 C720 248 706 288 670 288" stroke="#61716a"/>
+
+    <path d="M770 420 C720 420 706 538 670 538" stroke="#086867"/>
+    <path d="M770 448 C720 448 706 538 670 538" stroke="#0f8f8c"/>
+  </g>
+
+  <rect x="190" y="600" width="720" height="64" rx="8" fill="#ffffff" stroke="#dce7e2"/>
+  <text x="550" y="638" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#17211d">All sensor grounds must connect to ESP32 GND. Keep ESP32 and modules dry during water testing.</text>
+</svg>

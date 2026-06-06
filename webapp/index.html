@@ -1,0 +1,256 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AquaSense</title>
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="stylesheet" href="./styles.css?v=7" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./assets/qrcode.min.js"></script>
+    <script src="./config.js?v=7"></script>
+  </head>
+  <body>
+    <main class="loading-screen" id="loadingScreen" aria-label="Loading AquaSense">
+      <section class="loading-card">
+        <img class="loading-logo" src="./assets/aquasense-logo.svg" alt="AquaSense" />
+        <div class="loading-track" aria-hidden="true">
+          <span></span>
+        </div>
+        <p>Preparing your water quality dashboard</p>
+      </section>
+    </main>
+
+    <main class="auth-screen" id="authScreen">
+      <section class="auth-layout">
+        <section class="auth-panel" aria-label="Login and sign up">
+          <div class="auth-logo-wrap">
+            <img class="auth-logo" src="./assets/aquasense-logo.svg" alt="AquaSense" />
+          </div>
+
+          <div class="tab-row" role="tablist" aria-label="Authentication">
+            <button class="tab-button active" id="loginTab" type="button">Login</button>
+            <button class="tab-button" id="signupTab" type="button">Sign up</button>
+          </div>
+
+          <form class="auth-form" id="loginForm">
+            <label>
+              Email
+              <input id="loginEmail" type="text" inputmode="email" autocomplete="email" required />
+            </label>
+            <label>
+              Password
+              <input id="loginPassword" type="password" autocomplete="current-password" required />
+            </label>
+            <label>
+              Unique user ID
+              <input id="loginUniqueId" type="text" placeholder="JEEVAN11" required />
+            </label>
+            <button class="primary-button" type="submit">Login</button>
+          </form>
+
+          <form class="auth-form hidden" id="signupForm">
+            <label>
+              Full name
+              <input id="signupName" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              Email
+              <input id="signupEmail" type="text" inputmode="email" autocomplete="email" required />
+            </label>
+            <label>
+              Password
+              <input id="signupPassword" type="password" autocomplete="new-password" minlength="6" required />
+            </label>
+            <label>
+              Unique user ID
+              <input id="signupUniqueId" type="text" placeholder="JEEVAN11" required />
+            </label>
+            <button class="primary-button" type="submit">Create account</button>
+          </form>
+
+          <p class="status-message" id="authMessage"></p>
+          <p class="demo-note" id="demoNote">
+            Supabase is not configured yet. Demo mode is enabled for interface testing.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <main class="app-shell hidden" id="appShell">
+      <div class="menu-backdrop" id="menuBackdrop"></div>
+      <aside class="menu" id="sideMenu" aria-label="Main menu">
+        <div class="brand-row compact">
+          <img class="logo-mark" src="./assets/aquasense-mark.svg" alt="" />
+          <div>
+            <strong>AquaSense</strong>
+            <small id="profileUniqueId">JEEVAN11</small>
+          </div>
+        </div>
+        <nav class="menu-list" aria-label="Main menu">
+          <button class="menu-item active" data-view="homeView" type="button">Home</button>
+          <button class="menu-item" data-view="deviceView" type="button">Device connection</button>
+          <button class="menu-item" id="downloadReportButton" type="button">Download report</button>
+          <button class="menu-item" id="installAppButton" type="button">Download mobile app</button>
+          <button class="menu-item" data-view="helpView" type="button">Help</button>
+          <button class="menu-item danger" id="logoutButton" type="button">Logout</button>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <img class="topbar-logo" src="./assets/aquasense-mark.svg" alt="" />
+          <div>
+            <p class="eyebrow">Fish farming water intelligence</p>
+            <h2>AquaSense</h2>
+          </div>
+        </header>
+
+        <section id="homeView" class="view active">
+          <section class="metric-grid" aria-label="Latest water data">
+            <article class="metric reflection-card">
+              <div class="metric-head">
+                <span>RGB light reflection</span>
+                <strong id="rgbValue">--</strong>
+              </div>
+              <div class="rgb-gauge-row" aria-label="RGB reflection gauges">
+                <div class="mini-gauge red-gauge" id="redGauge">
+                  <span>R</span>
+                  <strong id="redGaugeValue">--</strong>
+                  <small id="redGaugeStatus">Waiting</small>
+                </div>
+                <div class="mini-gauge green-gauge" id="greenGauge">
+                  <span>G</span>
+                  <strong id="greenGaugeValue">--</strong>
+                  <small id="greenGaugeStatus">Waiting</small>
+                </div>
+                <div class="mini-gauge blue-gauge" id="blueGauge">
+                  <span>B</span>
+                  <strong id="blueGaugeValue">--</strong>
+                  <small id="blueGaugeStatus">Waiting</small>
+                </div>
+              </div>
+            </article>
+            <article class="metric">
+              <span>Temperature</span>
+              <strong id="temperatureValue">-- °C</strong>
+            </article>
+            <article class="metric chlorophyll-card" id="chlorophyllCard">
+              <span>Chlorophyll percentage</span>
+              <strong id="chlorophyllValue">--%</strong>
+              <p class="farmer-status" id="chlorophyllStatus">Waiting for reading</p>
+            </article>
+            <article class="metric tds-card" id="tdsCard">
+              <span>TDS value</span>
+              <strong id="tdsValue">-- ppm</strong>
+              <p class="farmer-status" id="tdsStatus">Waiting for reading</p>
+            </article>
+          </section>
+
+          <section class="action-row">
+            <button class="secondary-button" id="openMapButton" type="button">Open GPS map</button>
+            <button class="secondary-button" id="showHistoryButton" type="button">Previous collected data</button>
+          </section>
+
+          <section class="history-section" id="historySection">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Previous collected data</p>
+                <h3 id="historyTitle">No readings yet</h3>
+              </div>
+              <span id="historySummary">Connect the ESP32 and wait for data.</span>
+            </div>
+            <section class="history-feed" id="historyFeed" aria-label="Previous collected data"></section>
+          </section>
+        </section>
+
+        <section id="deviceView" class="view">
+          <section class="connection-band">
+            <div>
+              <p class="eyebrow">Device connection page</p>
+              <h3>Connect prototype and web application</h3>
+            </div>
+            <form class="connection-form" id="deviceForm">
+              <input id="deviceIdInput" type="text" placeholder="AQS-ESP32-001" required />
+              <button class="primary-button small" type="submit">Check status</button>
+            </form>
+            <div class="connection-state" id="connectionState">
+              <span class="dot offline"></span>
+              <span>Waiting for device ID</span>
+            </div>
+          </section>
+        </section>
+
+        <section id="helpView" class="view">
+          <section class="help-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Help page</p>
+                <h3>AquaSense support</h3>
+              </div>
+            </div>
+            <div class="help-grid">
+              <article>
+                <span>Helpline</span>
+                <strong>+91 9280002512</strong>
+              </article>
+              <article>
+                <span>Gmail</span>
+                <strong>Jeevanswamym@gmail.com</strong>
+              </article>
+              <article>
+                <span>Device check</span>
+                <strong>WiFi, endpoint, secret, wiring</strong>
+              </article>
+              <article>
+                <span>Serial Monitor</span>
+                <strong>115200 baud</strong>
+              </article>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="mapDialog">
+      <div class="dialog-head">
+        <h3>GPS location</h3>
+        <button class="icon-button" id="closeMapButton" type="button" aria-label="Close map">×</button>
+      </div>
+      <div id="mapContent" class="map-content"></div>
+    </dialog>
+
+    <dialog id="reportDialog">
+      <div class="dialog-head">
+        <h3>AquaSense report</h3>
+        <button class="icon-button" id="closeReportButton" type="button" aria-label="Close report">×</button>
+      </div>
+      <div class="report-ready">
+        <p>Select a date range for the farmer report.</p>
+        <div class="date-range">
+          <label>
+            From date
+            <input id="reportStartDate" type="date" />
+          </label>
+          <label>
+            To date
+            <input id="reportEndDate" type="date" />
+          </label>
+        </div>
+        <div class="action-row">
+          <button class="primary-button" id="generatePdfButton" type="button">Download PDF</button>
+          <button class="secondary-button" id="closeReportPanelButton" type="button">Cancel</button>
+        </div>
+        <p class="status-message" id="reportMessage"></p>
+      </div>
+    </dialog>
+
+    <script src="./app.js?v=12"></script>
+  </body>
+</html>

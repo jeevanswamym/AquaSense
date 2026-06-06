@@ -1,0 +1,32 @@
+// Copy this file to config.h and fill in your values before uploading.
+
+#pragma once
+
+#define WIFI_SSID "YOUR_WIFI_NAME"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+
+// Netlify function endpoint, for example:
+// https://your-site.netlify.app/.netlify/functions/ingest-device
+#define AQUASENSE_ENDPOINT "https://hilarious-sorbet-24e755.netlify.app/.netlify/functions/ingest-device"
+
+// Must match DEVICE_SHARED_SECRET in Netlify environment variables.
+#define DEVICE_SHARED_SECRET "AquaSense2026Secret"
+
+// Your web app user ID from the AquaSense sign-up page.
+#define AQUASENSE_USER_UNIQUE_ID "JEEVAN11"
+
+// A readable device ID. Use one unique ID per ESP32 prototype.
+#define AQUASENSE_DEVICE_ID "AQS-ESP32-001"
+
+// TDS sensor analog output pin. Connect module AOUT to this ESP32 GPIO.
+// Use ADC1 pins only while WiFi is running: 32, 33, 34, 35, 36, or 39.
+#define TDS_PIN 34
+
+// DS18B20 temperature sensor DATA pin.
+#define ONE_WIRE_BUS 5
+
+// Keep 1.0 unless you calibrate with a known TDS solution.
+#define TDS_CALIBRATION_FACTOR 1.0
+
+// Upload interval in milliseconds.
+#define UPLOAD_INTERVAL_MS 30000
