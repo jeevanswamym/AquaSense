@@ -1,6 +1,4 @@
--- AquaSense Supabase schema
--- Run this in Supabase SQL Editor, then set the Netlify environment variables
--- described in docs/USER_GUIDE.md.
+
 
 create extension if not exists "pgcrypto";
 
