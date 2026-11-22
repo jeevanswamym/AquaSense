@@ -1,4 +1,7 @@
+
 #AquaSense
+
+
 **AquaSense (formerly SpecVeda)**
 Autonomous Floating Multi-Parameter Water Quality & Spectroradiometric Monitoring Platform
 
@@ -29,30 +32,66 @@ Location Tracking: GPS Module (NMEA spatial coordinates)
 
 <img width="672" height="349" alt="Screenshot 2026-11-22 at 2 14 36 PM" src="https://github.com/user-attachments/assets/1509c412-7913-477e-9ba3-a9174d4e14ca" />
 
-🏗️ System Workflow[ Environmental Sensors & Spectrometers ]
-                   │
-                   ▼
-      [ ESP32 Sensor Acquisition ]
-                   │ (Serial / UART)
-                   ▼
- [ Raspberry Pi 4B Edge Processing & GPS Tagging ]
-                   │ (MQTT / HTTPS)
-                   ▼
-   [ Cloud Dashboard & Automated SMS/App Alerts ]
-🚀 Getting StartedPrerequisitesPython 3.9+ (on Raspberry Pi OS)Arduino IDE / PlatformIO (for ESP32 firmware)Required Python libraries: pyserial, smbus2, requests, paho-mqtt, numpyInstallation & SetupClone the repository:git clone https://github.com/yourusername/AquaSense.git
+<img width="684" height="241" alt="Screenshot 2026-11-22 at 2 27 39 PM" src="https://github.com/user-attachments/assets/995d34fb-38f4-4942-8677-a780f409663f" />
+
+
+**🚀 Getting Started**
+
+Prerequisites
+
+* Python 3.9+ (on Raspberry Pi OS)
+* Arduino IDE / PlatformIO (for ESP32 firmware)
+* Required Python libraries: pyserial, smbus2, requests, paho-mqtt, numpy
+
+**Installation & Setup******
+
+**Clone the repository:**
+
+git clone https://github.com/jeevanswamym/AquaSense.git
 cd AquaSense
-Flash the ESP32 Firmware:Open firmware/esp32_sensor_node/esp32_sensor_node.ino in Arduino IDE or PlatformIO.Install dependencies (Adafruit_TCS34725, SparkFun_AS7265x).Upload to the ESP32 board.Set up the Raspberry Pi Edge Node:cd edge_node
+
+
+**Flash the ESP32 Firmware:**
+
+* Open firmware/esp32_sensor_node/esp32_sensor_node.ino in Arduino IDE or PlatformIO.
+* Install dependencies (Adafruit_TCS34725, SparkFun_AS7265x).
+* Upload to the ESP32 board.
+
+
+
+**Set up the Raspberry Pi Edge Node:**
+
+cd edge_node
 pip install -r requirements.txt
-Configure Environment Variables:
-Create a .env file in the root directory with your cloud API keys and alert thresholds:CLOUD_API_ENDPOINT="https://your-telemetry-endpoint.com/api/data"
-API_KEY="your_api_key_here"
-DO_MIN_THRESHOLD=4.0
-TEMP_MAX_THRESHOLD=32.0
-Run the Telemetry Service:python3 main.py
-📂 Repository StructureAquaSense/
-├── docs/                  # Architecture diagrams, sensor calibration notes, & pitch decks
-├── firmware/              # ESP32 C++ source code for sensor polling
-├── edge_node/             # Raspberry Pi Python scripts for spectral processing & cloud sync
-├── hardware/              # Enclosure CAD files, wiring schematics, & BOM
-└── README.md              # Project documentation
-🏆 Milestones & ValidationField & Stakeholder Validation: Designed around direct field requirements gathered from inland aquaculture stakeholders in the Belagavi region, Karnataka.Industry Showcase: Exhibited and validated the hardware prototype at Agricon India 2026 (Bengaluru).Academic & Innovation Recognition: Reviewed by faculty at IIT; selected/pitched across innovation programs including NAIN 2.0, KRISHIK-ABI, and UDAAN 2026.🔮 Future Roadmap[ ] Integration of autonomous thruster/waypoint navigation for grid-based pond scanning.[ ] On-device ML inference model on Raspberry Pi for predictive $DO$ crash forecasting.[ ] Solar power harvesting and MPPT battery management for multi-week autonomous deployment.🤝 Contributing & LicenseContributions, hardware feedback, and calibration datasets are welcome! Feel free to open an issue or submit a pull request.This project is licensed under the MIT License - see the LICENSE file for details.
+
+
+
+
+**Configure Environment Variables:**
+
+Create a .env file in the root directory with your cloud API keys and alert thresholds:
+
+
+**Run the Telemetry Service:**
+
+python3 main.py
+
+
+<img width="670" height="152" alt="Screenshot 2026-11-22 at 2 40 26 PM" src="https://github.com/user-attachments/assets/1bbd9518-5f03-4f48-9bab-7cc587c726b5" />
+
+**🏆 Milestones & Validation**
+
+* Field & Stakeholder Validation:Designed around direct field requirements gathered from inland aquaculture stakeholders in the Belagavi region, Karnataka.
+
+* Industry Showcase: Exhibited and validated the hardware prototype at Agricon India 2026 (Bengaluru).
+
+* Academic & Innovation Recognition: Reviewed by faculty at IIT; selected/pitched across innovation programs including NAIN 2.0, KRISHIK-ABI, and UDAAN 2026.
+
+🔮 Future Roadmap
+ [ ] Integration of autonomous thruster/waypoint navigation for grid-based pond scanning.
+ [ ] On-device ML inference model on Raspberry Pi for predictive $DO$ crash forecasting.
+ [ ] Solar power harvesting and MPPT battery management for multi-week autonomous deployment.
+ 
+ **🤝 Contributing & License**
+ 
+ Contributions, hardware feedback, and calibration datasets are welcome! 
